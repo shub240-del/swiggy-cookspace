@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useMemo, useReducer, useRe
 import { getKitchen, findSlot } from '@/data/kitchens';
 import { computeQuote } from '@/lib/pricing/quote';
 import { buildLabDelta } from '@/lib/cooklab/rules';
-import { demoBaseDay } from '@/lib/clock';
+import { demoBaseDay, STATIC_BASE_DAY_MS } from '@/lib/clock';
 import type { Booking, LabDelta, Quote } from '@/lib/types';
 import type { MatchContext } from '@/lib/matching/engine';
 import { initialState, reducer, STORAGE_KEY, type Action, type SessionState } from './reducer';
@@ -25,24 +25,32 @@ interface StoreValue extends SessionState {
 
 const StoreContext = createContext<StoreValue | null>(null);
 
-export function PlanProvider({ children, baseDayMs }: { children: React.ReactNode; baseDayMs: number }) {
+export function PlanProvider({
+  children,
+  baseDayMs = STATIC_BASE_DAY_MS,
+}: {
+  children: React.ReactNode;
+  baseDayMs?: number;
+}) {
   const [state, dispatch] = useReducer(reducer, baseDayMs, initialState);
   const loaded = useRef(false);
 
   useEffect(() => {
     if (loaded.current) return;
     loaded.current = true;
+    // Pages are static; "today" is only known in the browser.
+    const today = demoBaseDay(Date.now());
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<SessionState>;
-        dispatch({ type: 'hydrate', state: { ...parsed, hydrated: true } });
+        dispatch({ type: 'hydrate', state: { ...parsed, hydrated: true }, baseDayMs: today });
         return;
       }
     } catch {
       /* corrupted or unavailable storage: fall through to the seeded scenario */
     }
-    dispatch({ type: 'hydrate', state: {} });
+    dispatch({ type: 'hydrate', state: {}, baseDayMs: today });
   }, []);
 
   useEffect(() => {
@@ -77,7 +85,8 @@ export function PlanProvider({ children, baseDayMs }: { children: React.ReactNod
       dispatch,
       quote: computeQuote(state.plan, { kitchen, slot }),
       matchContext: {
-        nowMs: Date.now(),
+        // Before hydration, a fixed clock keeps server and client renders identical.
+        nowMs: state.hydrated ? Date.now() : state.baseDayMs,
         baseDayMs: state.baseDayMs,
         takenSlotIds: confirmedSlotIds,
         heldSlotIds: held,

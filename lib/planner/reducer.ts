@@ -33,7 +33,7 @@ export interface SessionState {
 }
 
 export type Action =
-  | { type: 'hydrate'; state: Partial<SessionState> }
+  | { type: 'hydrate'; state: Partial<SessionState>; baseDayMs?: number }
   | { type: 'load-scenario'; scenarioId: string }
   | { type: 'start-blank' }
   | { type: 'set-recipe'; recipeId: string; keepSelection?: boolean }
@@ -98,7 +98,7 @@ export function reducer(state: SessionState, action: Action): SessionState {
 
   switch (action.type) {
     case 'hydrate':
-      return { ...state, ...action.state, hydrated: true, baseDayMs: state.baseDayMs };
+      return { ...state, ...action.state, hydrated: true, baseDayMs: action.baseDayMs ?? state.baseDayMs };
 
     case 'load-scenario': {
       const scenario = getScenario(action.scenarioId);

@@ -78,7 +78,12 @@ export function KitchenCard({
           </Pill>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-charcoal-700">{kitchen.blurb}</p>
+        {kitchen.operator ? (
+          <p className="label mt-3 !text-saffron-700">
+            {kitchen.operator.type} · idle {kitchen.operator.idleWindow.toLowerCase()}
+          </p>
+        ) : null}
+        <p className="mt-2 text-sm leading-relaxed text-charcoal-700">{kitchen.blurb}</p>
 
         {slot ? (
           <p className="num mt-3 text-xs text-charcoal-700">

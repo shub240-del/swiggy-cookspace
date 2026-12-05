@@ -109,7 +109,7 @@ export const BUSINESS_MODEL = {
     { label: 'Cleaning and support', value: -120 },
   ],
   note:
-    'Contribution per slot on these assumptions is ₹109. At six people that is about ₹18 a head of platform contribution on a ₹192-a-head evening. Grocery value is deliberately excluded from this table — attach rate is unknown, so including it would turn an assumption into a forecast.',
+    'Contribution per slot on these assumptions is ₹109. At six people that is about ₹18 a head of platform contribution on a roughly ₹186-a-head evening (guided scenario, 5 Dec 2026 grocery prices). Grocery value is deliberately excluded from this table — attach rate is unknown, so including it would turn an assumption into a forecast.',
 };
 
 export const WALKTHROUGH = [

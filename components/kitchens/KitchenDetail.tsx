@@ -82,6 +82,27 @@ export function KitchenDetail({ kitchenId }: { kitchenId: string }) {
             <Pill>{kitchen.cleanupBufferMin} min cleanup inside the slot</Pill>
           </div>
 
+          {kitchen.operator ? (
+            <div className="mt-5 grid gap-3 rounded-2xl border border-cream-200 bg-cream/60 p-4 sm:grid-cols-3">
+              <div>
+                <p className="label">Run by</p>
+                <p className="mt-1 text-sm font-semibold">{kitchen.operator.type}</p>
+                <p className="mt-0.5 text-xs text-charcoal-500">{kitchen.operator.licence}</p>
+              </div>
+              <div>
+                <p className="label">Busy with its own service</p>
+                <p className="mt-1 text-sm text-charcoal-700">{kitchen.operator.ownService}</p>
+              </div>
+              <div>
+                <p className="label">Rents its idle hours</p>
+                <p className="mt-1 text-sm text-charcoal-700">{kitchen.operator.idleWindow}</p>
+              </div>
+              <p className="text-sm italic leading-relaxed text-charcoal-700 sm:col-span-3">
+                Why the operator rents it: {kitchen.operator.why}
+              </p>
+            </div>
+          ) : null}
+
           {kitchen.partnerPricing ? (
             <div className="mt-5">
               <Notice tone="info" title={kitchen.partnerPricing.label}>

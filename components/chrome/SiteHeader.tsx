@@ -3,14 +3,16 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, Play, X } from 'lucide-react';
+import { Menu, Pause, Play, Sparkles, X } from 'lucide-react';
 import { usePlan } from '@/lib/planner/store';
+import { useMotion } from '@/lib/motion';
 
 const LINKS = [
-  { href: '/explore', label: 'Explore Kitchens' },
+  { href: '/explore', label: 'Kitchens' },
   { href: '/cook-lab', label: 'Recipe Lab' },
-  { href: '/#how', label: 'How It Works' },
-  { href: '/evaluator', label: 'Evaluator View' },
+  { href: '/owners', label: 'For kitchen owners' },
+  { href: '/#how', label: 'How it works' },
+  { href: '/evaluator', label: 'Evaluator' },
 ];
 
 export function SiteHeader() {
@@ -18,6 +20,15 @@ export function SiteHeader() {
   const router = useRouter();
   const { dispatch } = usePlan();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { motionOn, toggle } = useMotion();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -27,7 +38,11 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-cream-200/80 bg-cream/85 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,border-color] duration-300 ${
+        scrolled ? 'border-cream-200/80 bg-cream/85' : 'border-transparent bg-cream/40'
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Cookspace home">
           <Mark />
@@ -53,9 +68,21 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <button type="button" onClick={startDemo} className="btn-primary btn-sm ml-auto lg:ml-2">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={motionOn}
+          title={motionOn ? 'Switch animation off' : 'Switch animation on'}
+          className="btn-ghost btn-sm ml-auto lg:ml-2"
+        >
+          {motionOn ? <Pause aria-hidden className="h-3.5 w-3.5" /> : <Sparkles aria-hidden className="h-3.5 w-3.5" />}
+          <span className="hidden sm:inline">Motion {motionOn ? 'on' : 'off'}</span>
+          <span className="sr-live sm:hidden">Motion {motionOn ? 'on' : 'off'}</span>
+        </button>
+
+        <button type="button" onClick={startDemo} className="btn-primary btn-sm">
           <Play aria-hidden className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Try the live demo</span>
+          <span className="hidden sm:inline">Try the demo</span>
           <span className="sm:hidden">Demo</span>
         </button>
 

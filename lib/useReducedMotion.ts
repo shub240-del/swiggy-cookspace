@@ -1,16 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useMotion } from './motion';
 
-/** True when the user has asked for reduced motion. SSR-safe. */
+/**
+ * True when animation should be skipped: either the OS asked for reduced
+ * motion or the visitor switched motion off in the header. SSR-safe — motion
+ * reads as "on" until the browser preference is known.
+ */
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return reduced;
+  return !useMotion().motionOn;
 }

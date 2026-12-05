@@ -10,6 +10,8 @@ import { ArrowRight, Blocks, CookingPot, KeyRound, Scale, ShoppingBasket, Store 
 import { usePlan } from '@/lib/planner/store';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { Notice, Pill, SectionHeading } from '@/components/ui';
+import { formatINR } from '@/lib/money';
+import { HERO } from '@/lib/heroFacts';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -175,7 +177,7 @@ export function WhySwiggy() {
   const scope = useRef<HTMLElement>(null);
   useReveal(scope);
   return (
-    <section ref={scope} className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section ref={scope} id="why-swiggy" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6">
       <SectionHeading
         kicker="Why Swiggy, why a college partner"
         title="A grocery occasion that does not exist yet, and a booking Swiggy is already placed to run"
@@ -187,9 +189,10 @@ export function WhySwiggy() {
           <p className="label">Hypothesis</p>
           <h3 className="mt-1 text-lg font-semibold">An incremental Instamart basket</h3>
           <p className="mt-2 text-sm leading-relaxed text-charcoal-700">
-            A planned group cook creates a specific, quantity-aware basket at a specific hour — different from a routine
-            top-up order. Whether that basket is genuinely incremental rather than substituting an order the group would
-            have placed anyway is the first thing a pilot has to measure.
+            A planned group cook creates a specific, quantity-aware basket at a specific hour. The guided dinner&apos;s
+            basket is {formatINR(HERO.groceryPaise)}, against an Instamart net average order value of ₹506 reported for
+            Q2 FY27. Whether it is incremental, not a substitute for an order the group would have placed anyway, is the
+            first thing a pilot has to measure.
           </p>
         </article>
         <article className="reveal card p-5">
@@ -204,8 +207,8 @@ export function WhySwiggy() {
           <p className="label">Starting point</p>
           <h3 className="mt-1 text-lg font-semibold">One partner venue, one catchment</h3>
           <p className="mt-2 text-sm leading-relaxed text-charcoal-700">
-            A culinary teaching space or a campus-approved mess annexe, a handful of evening slots, one hostel cluster.
-            Enough to find out whether students will pay a real price.
+            One mess annexe that already sits idle between services, a handful of evening slots, one hostel cluster.
+            Enough to find out whether students will pay a real price and whether the owner wants to keep going.
           </p>
         </article>
       </div>

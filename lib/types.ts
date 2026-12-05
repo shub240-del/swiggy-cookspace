@@ -32,6 +32,12 @@ export interface CatalogueItem {
   /** When false the catalogue has no price for it and the UI must say so. */
   priced: boolean;
   source: SourceMode;
+  /**
+   * When set, the pack price is derived from the Department of Consumer
+   * Affairs all-India average retail price on `asOf` (₹ per kg or litre).
+   * Items without it are estimates.
+   */
+  govRef?: { perUnitRupees: number; per: 'kg' | 'litre'; commodity: string; asOf: string };
   /** Items some campuses simply cannot get. */
   unavailableInCampuses?: string[];
 }
@@ -129,6 +135,21 @@ export interface Kitchen {
   photoCredit: string;
   blurb: string;
   partnerPricing?: { label: string; note: string };
+  /** Who runs the kitchen day to day and why they rent its idle hours. */
+  operator?: KitchenOperator;
+}
+
+export interface KitchenOperator {
+  /** e.g. "Hostel mess", "College canteen". */
+  type: string;
+  /** When the kitchen is busy with its own service. */
+  ownService: string;
+  /** The idle window Cookspace rents. */
+  idleWindow: string;
+  /** The operator's reason for renting, in plain words. */
+  why: string;
+  /** Licence the kitchen already operates under (fictional venue). */
+  licence: string;
 }
 
 export interface Campus {

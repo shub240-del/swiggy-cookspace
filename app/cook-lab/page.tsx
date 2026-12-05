@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { CookLabScreen } from '@/components/cook-lab/CookLabScreen';
 
-export const metadata = { title: 'Cook Lab — Cookspace' };
+export const metadata = { title: 'Cook Lab' };
 
 export default function CookLabPage() {
   return (

@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --grain: rgba(28, 26, 23, 0.035);
 }
 
@@ -15,10 +16,6 @@
   body {
     @apply bg-cream text-charcoal antialiased;
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(circle at 12% 8%, rgba(252, 128, 25, 0.1), transparent 42%),
-      radial-gradient(circle at 88% 4%, rgba(30, 127, 92, 0.07), transparent 38%);
-    background-attachment: fixed;
   }
   h1, h2, h3, .display {
     font-family: var(--font-display);
@@ -86,6 +83,144 @@
 .gs-rise {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
+}
+
+/* ------------------------------------------------------------ ambient bg */
+
+.ambient {
+  background: #fff8f0;
+}
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.ambient-a {
+  width: 46vmax;
+  height: 46vmax;
+  left: -12vmax;
+  top: -14vmax;
+  background: radial-gradient(circle, rgba(252, 128, 25, 0.38), transparent 68%);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+.ambient-b {
+  width: 40vmax;
+  height: 40vmax;
+  right: -10vmax;
+  top: 8vmax;
+  background: radial-gradient(circle, rgba(30, 127, 92, 0.22), transparent 70%);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+.ambient-c {
+  width: 34vmax;
+  height: 34vmax;
+  left: 30vw;
+  bottom: -16vmax;
+  background: radial-gradient(circle, rgba(200, 55, 31, 0.18), transparent 70%);
+  animation: drift-c 52s ease-in-out infinite alternate;
+}
+.ambient-d {
+  width: 26vmax;
+  height: 26vmax;
+  left: 8vw;
+  top: 48vh;
+  background: radial-gradient(circle, rgba(246, 196, 120, 0.4), transparent 70%);
+  animation: drift-a 60s ease-in-out infinite alternate-reverse;
+}
+.ambient-grain,
+.grain::after {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+  pointer-events: none;
+}
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: '';
+  z-index: 0;
+  opacity: 0.09;
+}
+@keyframes drift-a {
+  to {
+    transform: translate3d(14vw, 10vh, 0) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-12vw, 16vh, 0) scale(0.9);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(-10vw, -14vh, 0) scale(1.2);
+  }
+}
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3%, 2%, 0); }
+  40% { transform: translate3d(2%, -3%, 0); }
+  60% { transform: translate3d(-2%, -1%, 0); }
+  80% { transform: translate3d(3%, 3%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Flame and steam used in the hero scene. */
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
+  25% { transform: scaleY(1.12) translateY(-1px); opacity: 1; }
+  50% { transform: scaleY(0.9) translateY(1px); opacity: 0.85; }
+  75% { transform: scaleY(1.06) translateY(0); opacity: 1; }
+}
+@keyframes steam {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.5; }
+  100% { transform: translate3d(var(--steam-x, 8px), -90px, 0) scale(1.6); opacity: 0; }
+}
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.flame {
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite;
+}
+.steam {
+  animation: steam 4.5s ease-out infinite;
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Italic accent word in display headings. */
+.accent {
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
+}
+
+/* Motion switched off from the header: same treatment as the OS setting. */
+html[data-motion='off'] {
+  scroll-behavior: auto;
+}
+html[data-motion='off'] .gs-fade,
+html[data-motion='off'] .gs-rise {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.001ms !important;
+}
+html[data-motion='off'] video[data-ambient] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,6 +5,7 @@ import { formatINR } from '@/lib/money';
 import { AnimatedRupees } from './AnimatedRupees';
 import { Notice, Pill } from '@/components/ui';
 import type { Quote } from '@/lib/types';
+import { catalogueItem, PRICE_AS_OF, PRICE_SOURCE_LABEL, PRICE_SOURCE_URL } from '@/data/catalogue';
 
 export function CostSummary({
   quote,
@@ -76,7 +77,8 @@ export function CostSummary({
       {!compact ? (
         <p className="mt-3 text-[11px] leading-relaxed text-charcoal-500">
           Per-head figure is an estimate until the organizer locks the final party. Pantry and bring-your-own items stay
-          on the checklist but are not in the amount due.
+          on the checklist but are not in the amount due.{' '}
+          {govShare(quote)}
         </p>
       ) : null}
 
@@ -106,5 +108,20 @@ function Row({ label, value, muted }: { label: string; value: string; muted?: bo
       <dt className={muted ? 'text-charcoal-500' : 'text-charcoal-700'}>{label}</dt>
       <dd className={`num ${muted ? 'text-charcoal-500' : 'font-medium'}`}>{value}</dd>
     </div>
+  );
+}
+
+function govShare(quote: Quote) {
+  const bought = quote.basket.filter((l) => l.choice === 'buy' && l.priced);
+  if (bought.length === 0) return null;
+  const gov = bought.filter((l) => catalogueItem(l.catalogueId)?.govRef).length;
+  return (
+    <>
+      {gov} of {bought.length} bought items are priced from the{' '}
+      <a href={PRICE_SOURCE_URL} target="_blank" rel="noreferrer" className="underline decoration-dotted underline-offset-2">
+        {PRICE_SOURCE_LABEL}
+      </a>{' '}
+      all-India averages ({PRICE_AS_OF}); the rest are estimates.
+    </>
   );
 }

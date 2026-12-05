@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { PlannerScreen } from '@/components/planner/PlannerScreen';
 
-export const metadata = { title: 'Meal planner — Cookspace' };
+export const metadata = { title: 'Meal planner' };
 
 export default function PlannerPage() {
   return (

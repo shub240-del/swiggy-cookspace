@@ -10,6 +10,13 @@ const IST_OFFSET_MIN = 330;
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+/**
+ * Placeholder base day used for the statically rendered HTML and the first
+ * client render, so both match exactly. The real "today" is swapped in when the
+ * plan store hydrates in the browser.
+ */
+export const STATIC_BASE_DAY_MS = Date.UTC(2026, 0, 1) - IST_OFFSET_MIN * 60_000;
+
 /** Midnight IST of the day containing `nowMs`, as epoch ms. */
 export function demoBaseDay(nowMs: number): number {
   const istMs = nowMs + IST_OFFSET_MIN * 60_000;

@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { PackageCheck, ShoppingBasket, UserCheck } from 'lucide-react';
 import { usePlan } from '@/lib/planner/store';
 import { recipeOrThrow } from '@/data/recipes';
+import { catalogueItem, PRICE_AS_OF } from '@/data/catalogue';
 import { formatINR } from '@/lib/money';
 import { formatQty } from '@/lib/planner/quantities';
 import { useReducedMotion } from '@/lib/useReducedMotion';
@@ -109,6 +110,14 @@ export function BasketPanel() {
                     {line.label}
                     {ingredient?.role === 'optional' ? <Pill>Optional</Pill> : null}
                     {ingredient?.role === 'garnish' ? <Pill>Garnish</Pill> : null}
+                    {line.choice === 'buy' && catalogueItem(line.catalogueId)?.govRef ? (
+                      <span
+                        className="rounded-full bg-basil-50 px-2 py-0.5 text-[10px] font-semibold text-basil"
+                        title={`Priced from the government all-India average retail price, ${PRICE_AS_OF}`}
+                      >
+                        Govt avg · {PRICE_AS_OF}
+                      </span>
+                    ) : null}
                     {line.claimedBy ? (
                       <Pill tone="basil">
                         <UserCheck aria-hidden className="h-3 w-3" />

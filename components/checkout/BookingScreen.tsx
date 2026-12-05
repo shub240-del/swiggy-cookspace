@@ -48,14 +48,16 @@ export function BookingScreen() {
 
   useGSAP(
     () => {
-      if (reduced) return;
+      // The stepper only exists once a bookable slot is on screen.
+      const dots = scope.current?.querySelectorAll('.step-dot');
+      if (reduced || !dots?.length) return;
       gsap.fromTo(
-        '.step-dot',
+        dots,
         { scale: 0.85, opacity: 0.6 },
         { scale: 1, opacity: 1, duration: 0.35, stagger: 0.06, ease: 'back.out(2)' },
       );
     },
-    { scope, dependencies: [stepIndex, reduced] },
+    { dependencies: [stepIndex, reduced, hydrated, Boolean(kitchen && slot && match)] },
   );
 
   if (!hydrated) {

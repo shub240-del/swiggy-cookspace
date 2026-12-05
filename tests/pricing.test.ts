@@ -67,10 +67,10 @@ describe('the hero quote', () => {
   it('prices the seeded dinner for six inside the ₹250 budget at the partner kitchen', () => {
     const plan = heroPlan();
     const quote = computeQuote(plan, ctxFor(plan));
-    expect(quote.groceryPaise).toBe(rupees(425));
+    expect(quote.groceryPaise).toBe(rupees(388));
     expect(quote.kitchenPaise).toBe(rupees(700));
     expect(quote.feesPaise).toBe(BOOKING_FEE_PAISE);
-    expect(quote.totalPaise).toBe(rupees(425) + rupees(700) + BOOKING_FEE_PAISE);
+    expect(quote.totalPaise).toBe(rupees(388) + rupees(700) + BOOKING_FEE_PAISE);
     expect(quote.payingHeads).toBe(6);
     expect(quote.perPersonPaise).toBeLessThan(rupees(250));
     expect(quote.overBudgetPerPersonPaise).toBe(0);
