@@ -141,7 +141,7 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
               <Field label="Slot length" value={formatDuration(slot.durationMin)} hint={`${kitchen.cleanupBufferMin} min of that is cleanup`} />
             </dl>
 
-            <div className="mt-4 rounded-xl bg-cream-200/50 p-4">
+            <div className="mt-4 rounded-md bg-cream-200/50 p-4">
               <p className="label mb-2 flex items-center gap-1.5">
                 <MapPin aria-hidden className="h-3.5 w-3.5" />
                 Schematic route
@@ -229,7 +229,7 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
                   <li key={i}>· {n}</li>
                 ))}
               </ul>
-              <dl className="num mt-4 grid grid-cols-2 gap-3 rounded-xl bg-cream-200/50 p-3 text-sm">
+              <dl className="num mt-4 grid grid-cols-2 gap-3 rounded-md bg-cream-200/50 p-3 text-sm">
                 <div>
                   <dt className="label">Confirmed total</dt>
                   <dd className="mt-0.5 font-semibold">{formatINR(booking.quote.totalPaise)}</dd>
@@ -311,7 +311,7 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
                         <li key={s.id}>
                           <button
                             type="button"
-                            className={`w-full rounded-xl border p-3 text-left text-sm transition-colors ${
+                            className={`w-full rounded-md border p-3 text-left text-sm transition-colors ${
                               pendingSlot?.slotId === s.id
                                 ? 'border-charcoal bg-charcoal text-cream'
                                 : 'border-cream-200 bg-white hover:border-charcoal/35'
@@ -334,7 +334,7 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
                   )}
 
                   {pending ? (
-                    <div className="mt-4 rounded-xl bg-saffron-50 p-3 text-sm">
+                    <div className="mt-4 rounded-md bg-saffron-50 p-3 text-sm">
                       <p className="font-semibold text-saffron-700">Review the difference before confirming</p>
                       <ul className="num mt-2 grid gap-1 text-charcoal-700">
                         {pending.kitchen.id !== kitchen.id ? (
@@ -402,7 +402,7 @@ export function BookingConfirmation({ bookingId }: { bookingId: string }) {
 
 function Field({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-cream-200 bg-white p-3">
+    <div className="rounded-md border border-cream-200 bg-white p-3">
       <dt className="label">{label}</dt>
       <dd className="mt-0.5 text-sm font-semibold">{value}</dd>
       {hint ? <p className="mt-0.5 text-xs text-charcoal-500">{hint}</p> : null}

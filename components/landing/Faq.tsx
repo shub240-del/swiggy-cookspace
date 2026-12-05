@@ -12,7 +12,7 @@ export const FAQ = [
   },
   {
     q: 'Who cleans up, and what if something breaks?',
-    a: 'Cleanup time sits inside every slot, and the group gets the owner’s handover checklist. In a pilot, a refundable deposit and a photo of the counter at handover would cover disputes. This is a design proposal, not yet tested with a venue.',
+    a: 'Cleanup time is part of every slot, and the group gets the owner’s handover checklist. In a pilot, a refundable deposit and a photo of the counter at handover would settle disputes. This hasn’t been tested with a real venue yet.',
   },
   {
     q: 'Are the prices real?',
@@ -20,7 +20,7 @@ export const FAQ = [
   },
   {
     q: 'Do I have to buy groceries through Swiggy?',
-    a: 'No. Every ingredient can be marked as “have” or “bring”, and the basket recalculates. On a campus without grocery delivery the flow switches to bring-your-own automatically.',
+    a: 'No. Mark any ingredient as “have” or “bring” and the basket updates. On a campus without grocery delivery the flow switches to bring-your-own automatically.',
   },
   {
     q: 'Is this a live service?',
@@ -30,19 +30,18 @@ export const FAQ = [
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-      <p className="label text-center">Questions</p>
-      <h2 id="faq-title" className="mt-2 text-center text-3xl font-semibold leading-[1.1] sm:text-4xl">
-        The things a judge — or a mess owner — <span className="accent text-saffron">asks first</span>
+    <section id="faq" aria-labelledby="faq-title" className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+      <h2 id="faq-title" className="text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">
+        Questions people ask first
       </h2>
-      <div className="mt-10 grid gap-3">
+      <div className="mt-8 border-t border-wall-line">
         {FAQ.map((f) => (
-          <details key={f.q} className="group card overflow-hidden p-0 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-semibold">
+          <details key={f.q} className="group border-b border-wall-line [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-[18px] font-semibold">
               {f.q}
               <ChevronDown aria-hidden className="h-5 w-5 shrink-0 transition-transform duration-300 group-open:rotate-180" />
             </summary>
-            <p className="px-5 pb-5 text-[15px] leading-relaxed text-charcoal-700">{f.a}</p>
+            <p className="max-w-[68ch] pb-6 text-[16px] leading-relaxed text-ink-soft">{f.a}</p>
           </details>
         ))}
       </div>

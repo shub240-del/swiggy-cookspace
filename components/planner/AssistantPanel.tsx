@@ -195,7 +195,7 @@ export function AssistantPanel() {
     <section className="card p-5" aria-labelledby="assistant-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-saffron-50 text-saffron-700">
+          <span className="grid h-9 w-9 place-items-center rounded-md bg-saffron-50 text-saffron-700">
             <Sparkles aria-hidden className="h-4.5 w-4.5" />
           </span>
           <div>
@@ -215,7 +215,7 @@ export function AssistantPanel() {
           {turns.map((t) => (
             <li
               key={t.id}
-              className={`rounded-2xl p-3 text-sm leading-relaxed ${
+              className={`rounded-md p-3 text-sm leading-relaxed ${
                 t.role === 'you'
                   ? 'ml-auto max-w-[85%] bg-charcoal text-cream'
                   : 'mr-auto max-w-[92%] bg-cream-200/60 text-charcoal'
@@ -247,7 +247,7 @@ export function AssistantPanel() {
             </li>
           ))}
           {busy ? (
-            <li className="mr-auto flex items-center gap-2 rounded-2xl bg-cream-200/60 p-3 text-sm text-charcoal-700">
+            <li className="mr-auto flex items-center gap-2 rounded-md bg-cream-200/60 p-3 text-sm text-charcoal-700">
               <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               Working on it…
             </li>
@@ -306,7 +306,7 @@ export function AssistantPanel() {
       </form>
 
       {plan.history.length > 0 ? (
-        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-cream-200/50 p-2.5">
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-md bg-cream-200/50 p-2.5">
           <p className="min-w-0 flex-1 truncate text-xs text-charcoal-700">
             Last change: <strong>{plan.history[plan.history.length - 1].label}</strong> —{' '}
             {plan.history[plan.history.length - 1].detail}

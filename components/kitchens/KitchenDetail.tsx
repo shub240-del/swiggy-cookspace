@@ -48,8 +48,7 @@ export function KitchenDetail({ kitchenId }: { kitchenId: string }) {
         All kitchens
       </Link>
 
-      <div className="mt-5 overflow-hidden rounded-3xl border border-cream-200 bg-white">
-        <img src={kitchen.photo} alt={`Illustration of ${kitchen.name}`} className="h-48 w-full object-cover sm:h-60" />
+      <div className="mt-5 overflow-hidden rounded-md border border-cream-200 bg-white">
         <div className="p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -83,7 +82,7 @@ export function KitchenDetail({ kitchenId }: { kitchenId: string }) {
           </div>
 
           {kitchen.operator ? (
-            <div className="mt-5 grid gap-3 rounded-2xl border border-cream-200 bg-cream/60 p-4 sm:grid-cols-3">
+            <div className="mt-5 grid gap-3 rounded-md border border-cream-200 bg-cream/60 p-4 sm:grid-cols-3">
               <div>
                 <p className="label">Run by</p>
                 <p className="mt-1 text-sm font-semibold">{kitchen.operator.type}</p>
@@ -127,7 +126,7 @@ export function KitchenDetail({ kitchenId }: { kitchenId: string }) {
                 return (
                   <li
                     key={e.id}
-                    className={`flex items-center gap-2 rounded-xl border p-2.5 text-sm ${
+                    className={`flex items-center gap-2 rounded-md border p-2.5 text-sm ${
                       need && !has
                         ? 'border-chilli/30 bg-chilli-50 text-chilli'
                         : has
@@ -142,7 +141,7 @@ export function KitchenDetail({ kitchenId }: { kitchenId: string }) {
                     )}
                     <span className="flex-1">{e.label}</span>
                     {need ? (
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.07em]">
+                      <span className="text-[12px] font-medium">
                         {has ? 'needed · ok' : 'needed · missing'}
                       </span>
                     ) : null}
@@ -162,7 +161,7 @@ export function KitchenDetail({ kitchenId }: { kitchenId: string }) {
                 </li>
               ))}
             </ul>
-            <h3 className="mt-5 text-sm font-semibold uppercase tracking-[0.1em] text-charcoal-500">House rules</h3>
+            <h3 className="mt-5 text-[17px]">House rules</h3>
             <ul className="mt-2 grid gap-1.5 text-sm text-charcoal-700">
               {kitchen.rules.map((r) => (
                 <li key={r} className="flex gap-2">

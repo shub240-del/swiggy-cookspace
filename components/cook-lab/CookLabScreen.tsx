@@ -197,7 +197,7 @@ export function CookLabScreen() {
                     type="button"
                     onClick={() => setStageIndex(i)}
                     aria-current={i === stageIndex}
-                    className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                    className={`rounded px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                       i === stageIndex
                         ? 'bg-charcoal text-cream'
                         : i < stageIndex
@@ -212,7 +212,7 @@ export function CookLabScreen() {
             </ol>
 
             {stageChoices.length === 0 ? (
-              <p className="mt-5 rounded-xl border border-dashed border-charcoal/20 p-4 text-sm text-charcoal-700">
+              <p className="mt-5 rounded-md border border-dashed border-charcoal/20 p-4 text-sm text-charcoal-700">
                 Nothing to decide at this stage for {recipe.name} — move on. The stages with choices are highlighted in
                 the list above once you reach them.
               </p>
@@ -226,7 +226,7 @@ export function CookLabScreen() {
                         type="button"
                         onClick={() => toggle(c.id, c.label, c.consequence)}
                         aria-pressed={on}
-                        className={`w-full rounded-2xl border p-4 text-left transition-colors ${
+                        className={`w-full rounded-md border p-4 text-left transition-colors ${
                           on ? 'border-saffron bg-saffron-50' : 'border-cream-200 bg-white hover:border-charcoal/35'
                         }`}
                       >
@@ -409,7 +409,7 @@ function Tile({ label, value, tone = 'default' }: { label: string; value: string
   const cls =
     tone === 'good' ? 'text-basil' : tone === 'bad' ? 'text-chilli' : tone === 'warn' ? 'text-saffron-700' : 'text-charcoal';
   return (
-    <div className="rounded-xl bg-cream-200/50 p-3">
+    <div className="rounded-md bg-cream-200/50 p-3">
       <dt className="label">{label}</dt>
       <dd className={`mt-0.5 text-lg font-semibold ${cls}`}>{value}</dd>
     </div>

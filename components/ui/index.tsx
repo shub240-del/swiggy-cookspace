@@ -17,8 +17,10 @@ export function SectionHeading({
 }) {
   return (
     <header className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      {kicker ? <p className="label mb-2">{kicker}</p> : null}
-      <h2 className="text-3xl font-semibold leading-[1.1] sm:text-4xl">{title}</h2>
+      {/* `kicker` is kept in the API for screen-reader context but not printed above the heading. */}
+      <h2 className="text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">
+        {title}
+      </h2>
       {lead ? <p className="mt-3 text-[15px] leading-relaxed text-charcoal-700">{lead}</p> : null}
     </header>
   );
@@ -109,7 +111,7 @@ export function Notice({
   } as const;
   const { cls, Icon } = map[tone];
   return (
-    <div className={`flex gap-2.5 rounded-xl border p-3 text-sm ${cls}`}>
+    <div className={`flex gap-2.5 rounded-md border p-3 text-sm ${cls}`}>
       <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0">
         {title ? <p className="font-semibold">{title}</p> : null}
@@ -136,7 +138,7 @@ export function Meter({ label, value, max = 10 }: { label: string; value: number
         aria-label={label}
       >
         <div
-          className="h-full rounded-full bg-gradient-to-r from-saffron to-chilli transition-[width] duration-500"
+          className="h-full rounded-full bg-saffron transition-[width] duration-500"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -158,7 +160,7 @@ export function Toggle({
   size?: 'sm' | 'md';
 }) {
   return (
-    <div role="radiogroup" aria-label={name} className="inline-flex flex-wrap gap-1 rounded-2xl bg-cream-200/70 p-1">
+    <div role="radiogroup" aria-label={name} className="inline-flex flex-wrap gap-1 rounded-md bg-cream-200/70 p-1">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -169,7 +171,7 @@ export function Toggle({
             aria-checked={active}
             title={o.hint}
             onClick={() => onChange(o.value)}
-            className={`rounded-full font-semibold transition-colors ${
+            className={`rounded font-semibold transition-colors ${
               size === 'sm' ? 'min-h-[32px] px-3 text-xs' : 'min-h-[38px] px-4 text-[13px]'
             } ${active ? 'bg-charcoal text-cream shadow-sm' : 'text-charcoal-700 hover:bg-white/80'}`}
           >
@@ -195,10 +197,10 @@ export function Stepper({
   label: string;
 }) {
   return (
-    <div className="inline-flex items-center gap-1 rounded-full border border-cream-200 bg-white p-1">
+    <div className="inline-flex items-center gap-1 rounded border border-cream-200 bg-white p-1">
       <button
         type="button"
-        className="h-9 w-9 rounded-full text-lg font-semibold text-charcoal-700 hover:bg-cream-200 disabled:opacity-40"
+        className="h-9 w-9 rounded text-lg font-semibold text-charcoal-700 hover:bg-cream-200 disabled:opacity-40"
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
         aria-label={`Decrease ${label}`}
@@ -210,7 +212,7 @@ export function Stepper({
       </span>
       <button
         type="button"
-        className="h-9 w-9 rounded-full text-lg font-semibold text-charcoal-700 hover:bg-cream-200 disabled:opacity-40"
+        className="h-9 w-9 rounded text-lg font-semibold text-charcoal-700 hover:bg-cream-200 disabled:opacity-40"
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
         aria-label={`Increase ${label}`}

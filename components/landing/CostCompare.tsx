@@ -61,18 +61,16 @@ export function CostCompare() {
     <section ref={scope} aria-labelledby="cc-title" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <p className="label">Ordering in vs cooking together</p>
-          <h2 id="cc-title" className="mt-2 text-3xl font-semibold leading-[1.1] sm:text-4xl">
-            Not always cheaper. <span className="accent text-saffron">Always</span> clear.
+          <h2 id="cc-title" className="text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">
+            Is it cheaper than ordering in?
           </h2>
-          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-charcoal-700">
-            A curry for six in a rented kitchen can cost more a head than the cheapest delivery. Cookspace shows the
-            full bill up front — groceries, kitchen and fee — so the group decides with real numbers. Set what your
-            group usually spends ordering in.
+          <p className="mt-4 max-w-md text-[16px] leading-relaxed text-ink-soft">
+            Sometimes. A curry for six in a rented kitchen can cost more each than the cheapest delivery, and a simple
+            dish in the hostel pantry usually costs less. Enter what your group normally spends and compare.
           </p>
 
           <label htmlFor="cc-order" className="label mt-8 block">
-            Your usual order-in spend, per head
+            What you usually spend ordering in, each
           </label>
           <div className="mt-2 flex items-center gap-4">
             <input
@@ -85,9 +83,9 @@ export function CostCompare() {
               onChange={(e) => setOrderIn(Number(e.target.value))}
               className="w-full accent-saffron"
             />
-            <span className="num w-16 text-right font-display text-2xl">₹{orderIn}</span>
+            <span className="num w-16 text-right text-2xl font-bold">₹{orderIn}</span>
           </div>
-          <p className="mt-1 text-[11px] text-charcoal-500">Your number, not ours — we don&apos;t have delivery price data.</p>
+          <p className="mt-1 text-[13px] text-ink-muted">Use your own number. We don&apos;t have delivery price data.</p>
 
           <div className="mt-6 flex flex-wrap gap-2" role="radiogroup" aria-label="Plan to compare">
             {options.map((o, i) => (
@@ -97,8 +95,8 @@ export function CostCompare() {
                 role="radio"
                 aria-checked={pick === i}
                 onClick={() => setPick(i)}
-                className={`rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
-                  pick === i ? 'border-charcoal bg-charcoal text-cream' : 'border-charcoal/15 bg-white hover:border-charcoal/40'
+                className={`rounded border px-3.5 py-2 text-sm font-medium transition-colors ${
+                  pick === i ? 'border-ink bg-ink text-white' : 'border-ink/20 bg-tile hover:border-ink'
                 }`}
               >
                 {o.label}
@@ -109,15 +107,15 @@ export function CostCompare() {
 
         <div className="card p-6 sm:p-8">
           <p className="text-sm text-charcoal-500">
-            Six people · {c.label} at {c.kitchen}
+            Six people cooking {c.label.toLowerCase()} at {c.kitchen}
           </p>
 
           <div className="mt-6">
             <div className="flex items-baseline justify-between">
               <span className="font-semibold">Cooking together</span>
-              <span className="num font-display text-3xl">{formatINR(c.total)}</span>
+              <span className="num text-3xl font-bold">{formatINR(c.total)}</span>
             </div>
-            <div className="mt-2 flex h-4 overflow-hidden rounded-full bg-cream-200">
+            <div className="mt-2 flex h-4 overflow-hidden rounded-sm bg-cream-200">
               <div className="cc-bar h-full w-0 bg-basil" data-w={pct(c.grocery)} title="Groceries" />
               <div className="cc-bar h-full w-0 bg-saffron" data-w={pct(c.venue)} title="Kitchen" />
               <div className="cc-bar h-full w-0 bg-charcoal" data-w={pct(c.fee)} title="Booking fee" />
@@ -132,31 +130,31 @@ export function CostCompare() {
           <div className="mt-7">
             <div className="flex items-baseline justify-between">
               <span className="font-semibold">Ordering in</span>
-              <span className="num font-display text-3xl">{formatINR(orderPaise)}</span>
+              <span className="num text-3xl font-bold">{formatINR(orderPaise)}</span>
             </div>
-            <div className="mt-2 h-4 overflow-hidden rounded-full bg-cream-200">
+            <div className="mt-2 h-4 overflow-hidden rounded-sm bg-cream-200">
               <div className="cc-bar h-full w-0 bg-charcoal-500" data-w={pct(orderPaise)} />
             </div>
           </div>
 
           <p
             aria-live="polite"
-            className={`mt-7 rounded-2xl p-4 text-sm leading-relaxed ${diff > 0 ? 'bg-saffron-50 text-charcoal' : 'bg-basil-50 text-charcoal'}`}
+            className={`mt-7 rounded-md p-4 text-sm leading-relaxed ${diff > 0 ? 'bg-saffron-50 text-charcoal' : 'bg-basil-50 text-charcoal'}`}
           >
             {diff > 0 ? (
               <>
-                Cooking costs <strong className="num">{formatINR(diff)}</strong> more a head. What that buys: an evening
-                cooking together, food made the way you like it, and leftovers.
+                Cooking costs <strong className="num">{formatINR(diff)}</strong> more each. You get an evening cooking
+                together, food made your way, and leftovers.
               </>
             ) : (
               <>
-                Cooking saves <strong className="num">{formatINR(-diff)}</strong> a head — and you still get the evening.
+                Cooking saves <strong className="num">{formatINR(-diff)}</strong> each.
               </>
             )}
           </p>
           <p className="mt-3 text-[11px] text-charcoal-500">
-            Cooking cost from the app&apos;s pricing engine; parts are rounded to the rupee. Staples at government averages ({PRICE_AS_OF}); kitchen rates
-            are illustrative.
+            Cooking costs come from the app&apos;s pricing engine, with parts rounded to the rupee. Staples use government
+            average prices from {PRICE_AS_OF}. Kitchen rates are illustrative.
           </p>
         </div>
       </div>

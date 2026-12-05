@@ -145,7 +145,7 @@ export function BookingScreen() {
         {STEPS.map((s, i) => (
           <li key={s} className="flex items-center gap-2">
             <span
-              className={`step-dot inline-flex min-h-[32px] items-center rounded-full px-3 text-xs font-semibold ${
+              className={`step-dot inline-flex min-h-[32px] items-center rounded px-3 text-xs font-semibold ${
                 i <= stepIndex ? 'bg-basil text-white' : 'bg-cream-200 text-charcoal-700'
               }`}
               aria-current={i === stepIndex}
@@ -331,7 +331,7 @@ export function BookingScreen() {
             <div className="mt-4">
               <CostSummary quote={quote} kitchenName={kitchen.name} />
             </div>
-            <p className="mt-4 flex gap-2 rounded-xl bg-cream-200/60 p-3 text-[11px] leading-relaxed text-charcoal-700">
+            <p className="mt-4 flex gap-2 rounded-md bg-cream-200/60 p-3 text-[11px] leading-relaxed text-charcoal-700">
               <AlertTriangle aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               Receipts, booking IDs and check-in codes generated here are local to this browser and labelled as
               simulated.
@@ -346,7 +346,7 @@ export function BookingScreen() {
 
 function Field({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-cream-200 bg-white p-3">
+    <div className="rounded-md border border-cream-200 bg-white p-3">
       <dt className="label">{label}</dt>
       <dd className="mt-0.5 text-sm font-semibold">{value}</dd>
       {hint ? <p className="mt-0.5 text-xs text-charcoal-500">{hint}</p> : null}

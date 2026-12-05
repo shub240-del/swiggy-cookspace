@@ -100,7 +100,7 @@ export function BasketPanel() {
           return (
             <li
               key={line.ingredientId}
-              className={`rounded-xl border p-3 ${
+              className={`rounded-md border p-3 ${
                 line.claimedBy ? 'border-basil/30 bg-basil-50/50' : 'border-cream-200 bg-white'
               }`}
             >
@@ -112,7 +112,7 @@ export function BasketPanel() {
                     {ingredient?.role === 'garnish' ? <Pill>Garnish</Pill> : null}
                     {line.choice === 'buy' && catalogueItem(line.catalogueId)?.govRef ? (
                       <span
-                        className="rounded-full bg-basil-50 px-2 py-0.5 text-[10px] font-semibold text-basil"
+                        className="rounded bg-basil-50 px-2 py-0.5 text-[10px] font-semibold text-basil"
                         title={`Priced from the government all-India average retail price, ${PRICE_AS_OF}`}
                       >
                         Govt avg · {PRICE_AS_OF}

@@ -68,7 +68,7 @@ export function EvaluatorScreen({ integration }: { integration: Integration }) {
                 </div>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-charcoal-700">{s.summary}</p>
-              <p className="mt-2 rounded-xl bg-cream-200/60 p-3 text-xs leading-relaxed text-charcoal-700">
+              <p className="mt-2 rounded-md bg-cream-200/60 p-3 text-xs leading-relaxed text-charcoal-700">
                 <strong>What you should see:</strong> {s.expect}
               </p>
               <button type="button" onClick={() => run(s.id)} className="btn-primary btn-sm mt-4 self-start">
@@ -98,7 +98,7 @@ export function EvaluatorScreen({ integration }: { integration: Integration }) {
                 </p>
               ))}
               {s.pending.length > 0 ? (
-                <div className="mt-4 rounded-xl border border-saffron/30 bg-saffron-50 p-4">
+                <div className="mt-4 rounded-md border border-saffron/30 bg-saffron-50 p-4">
                   <p className="label mb-2 text-saffron-700">Still to be validated</p>
                   <ul className="grid gap-1 text-sm text-charcoal-700">
                     {s.pending.map((p) => (
@@ -138,7 +138,7 @@ export function EvaluatorScreen({ integration }: { integration: Integration }) {
           <h2 className="font-display text-xl font-semibold">What to measure</h2>
           <ul className="mt-3 grid gap-2">
             {METRICS.map((m) => (
-              <li key={m.label} className="rounded-xl border border-cream-200 bg-white p-3">
+              <li key={m.label} className="rounded-md border border-cream-200 bg-white p-3">
                 <p className="text-sm font-semibold">{m.label}</p>
                 <p className="text-xs text-charcoal-500">{m.why}</p>
               </li>
@@ -159,7 +159,7 @@ export function EvaluatorScreen({ integration }: { integration: Integration }) {
             <p className="label mb-3">Validation checklist</p>
             <ul className="grid gap-2">
               {RESEARCH_CHECKLIST.map((r) => (
-                <li key={r.item} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-cream-200/50 p-3">
+                <li key={r.item} className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-cream-200/50 p-3">
                   <span className="min-w-0 flex-1 text-sm">{r.item}</span>
                   <Pill tone="saffron">{r.status}</Pill>
                 </li>
@@ -174,7 +174,7 @@ export function EvaluatorScreen({ integration }: { integration: Integration }) {
             <p className="label mb-3">Example research prompts</p>
             <ul className="grid gap-2 text-sm text-charcoal-700">
               {RESEARCH_PROMPTS.map((p) => (
-                <li key={p} className="rounded-xl border border-cream-200 bg-white p-3">
+                <li key={p} className="rounded-md border border-cream-200 bg-white p-3">
                   &ldquo;{p}&rdquo;
                 </li>
               ))}

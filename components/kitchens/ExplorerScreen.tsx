@@ -75,7 +75,7 @@ export function ExplorerScreen() {
       <SectionHeading
         kicker="Find a kitchen near me"
         title="Kitchens near campus, checked against your plan"
-        lead="Every card is scored by the same matcher the planner uses. A venue marked unavailable cannot be booked from here — you have to change something first."
+        lead="Every card is scored by the same matcher the planner uses. You can’t book a kitchen marked unavailable until you change something in the plan."
       />
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

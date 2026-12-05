@@ -61,7 +61,7 @@ export function GroupPanel({ onLock }: { onLock?: () => void }) {
 
       <ul className="mt-4 grid gap-2">
         {plan.members.map((m) => (
-          <li key={m.id} className="rounded-xl border border-cream-200 bg-white p-3">
+          <li key={m.id} className="rounded-md border border-cream-200 bg-white p-3">
             <div className="flex flex-wrap items-center gap-3">
               <div className="w-full sm:min-w-0 sm:flex-1">
                 <p className="flex items-center gap-2 text-sm font-semibold">
@@ -123,7 +123,7 @@ export function GroupPanel({ onLock }: { onLock?: () => void }) {
                             )}.`,
                           );
                         }}
-                        className={`inline-flex min-h-[32px] items-center rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors disabled:opacity-35 ${
+                        className={`inline-flex min-h-[32px] items-center rounded border px-3 py-1 text-[11px] font-semibold transition-colors disabled:opacity-35 ${
                           claimed
                             ? 'border-basil bg-basil text-white'
                             : 'border-cream-200 bg-white hover:border-charcoal/35'
@@ -181,7 +181,7 @@ export function GroupPanel({ onLock }: { onLock?: () => void }) {
         </button>
       </form>
 
-      <div className="mt-4 rounded-xl bg-cream-200/50 p-3">
+      <div className="mt-4 rounded-md bg-cream-200/50 p-3">
         <div className="flex flex-wrap items-center gap-2">
           <Link2 aria-hidden className="h-4 w-4 text-charcoal-500" />
           <p className="min-w-0 flex-1 truncate text-xs text-charcoal-700">{inviteLink || 'Invite link appears here'}</p>

@@ -36,21 +36,6 @@ export function HowItWorks() {
     () => {
       const rows = gsap.utils.toArray<HTMLElement>('.how-step');
       rows.forEach((row, i) => {
-        if (!reduced) {
-          gsap.fromTo(
-            row,
-            { opacity: 0, y: 26 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              ease: 'power2.out',
-              scrollTrigger: { trigger: row, start: 'top 85%', toggleActions: 'play none none reverse' },
-            },
-          );
-        } else {
-          gsap.set(row, { opacity: 1, y: 0 });
-        }
         ScrollTrigger.create({
           trigger: row,
           start: 'top 60%',
@@ -76,8 +61,8 @@ export function HowItWorks() {
     <section id="how" ref={scope} className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6">
       <SectionHeading
         kicker="How it works"
-        title="Four steps, and every one of them is live on this page"
-        lead="Each preview runs the same planner, matcher and pricing code the full flow uses. Change something and the numbers move."
+        title="How a booking works"
+        lead="Each step below runs the same planner, matcher and pricing code as the full app. Change something and the numbers update."
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -127,25 +112,19 @@ export function HowItWorks() {
 function StepCard({
   index,
   title,
-  Icon,
   children,
 }: {
   index: number;
   title: string;
-  Icon: typeof ChefHat;
+  Icon?: typeof ChefHat;
   children: React.ReactNode;
 }) {
   return (
     <article className="how-step card p-5 sm:p-6">
-      <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-charcoal text-cream">
-          <Icon aria-hidden className="h-5 w-5" />
-        </span>
-        <div>
-          <p className="label">Step {index + 1}</p>
-          <h3 className="text-lg font-semibold">{title}</h3>
-        </div>
-      </div>
+      <h3 className="flex items-baseline gap-3 text-[1.6rem]">
+        <span className="num text-saffron-700">{index + 1}</span>
+        {title}
+      </h3>
       <div className="mt-5">{children}</div>
     </article>
   );
@@ -190,7 +169,7 @@ function DescribePreview() {
           />
         </div>
       </div>
-      <div className="rounded-xl bg-cream-200/60 p-4 text-right">
+      <div className="rounded-md bg-cream-200/60 p-4 text-right">
         <p className="label">Ingredients</p>
         <p className="num text-2xl font-semibold">{formatINR(quote.groceryPaise)}</p>
         <p className="num mt-1 text-xs text-charcoal-700">
@@ -222,7 +201,7 @@ function MatchPreview() {
       </div>
       <ul className="grid gap-2">
         {rows.map(({ kitchen, result, perPerson }) => (
-          <li key={kitchen.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-cream-200 bg-white p-3">
+          <li key={kitchen.id} className="flex flex-wrap items-center gap-3 rounded-md border border-cream-200 bg-white p-3">
             <div className="w-full sm:min-w-0 sm:flex-1">
               <p className="truncate text-sm font-semibold">{kitchen.name}</p>
               <p className="num text-xs text-charcoal-500">
@@ -236,8 +215,7 @@ function MatchPreview() {
         ))}
       </ul>
       <p className="mt-3 text-xs text-charcoal-500">
-        Reasons are specific on the real explorer — burners, slot length, venue policy or budget, never one vague
-        “incompatible”.
+        In the full explorer every “unavailable” gives the reason: burners, slot length, venue rules or budget.
       </p>
     </div>
   );
@@ -265,7 +243,7 @@ function IngredientsPreview() {
     <div>
       <ul className="grid gap-2">
         {lines.map((line) => (
-          <li key={line.ingredientId} className="flex flex-wrap items-center gap-3 rounded-xl border border-cream-200 bg-white p-3">
+          <li key={line.ingredientId} className="flex flex-wrap items-center gap-3 rounded-md border border-cream-200 bg-white p-3">
             <div className="w-full sm:min-w-0 sm:flex-1">
               <p className="text-sm font-semibold">{line.label}</p>
               <p className="num text-xs text-charcoal-500">
@@ -311,7 +289,7 @@ function BookPreview() {
               type="button"
               onClick={() => setStage(i)}
               aria-current={i === stage}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`rounded px-3 py-1.5 text-xs font-semibold transition-colors ${
                 i <= stage ? 'bg-basil text-white' : 'bg-cream-200 text-charcoal-700'
               }`}
             >
@@ -322,8 +300,8 @@ function BookPreview() {
         ))}
       </ol>
       <p className="mt-4 text-sm text-charcoal-700">
-        Payment is a clearly labelled simulation. The booking funnel still carries the full lifecycle — hold, confirm,
-        fail, retry, cancel and reschedule — because that is where a real one breaks.
+        Payment is simulated and labelled as such. The booking flow still handles holding, confirming, a failed payment,
+        retrying, cancelling and rescheduling, because that is where real bookings go wrong.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Link

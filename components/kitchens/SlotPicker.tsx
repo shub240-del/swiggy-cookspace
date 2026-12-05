@@ -33,7 +33,7 @@ export function SlotPicker({
   return (
     <div>
       {openRows.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-charcoal/20 p-4 text-sm text-charcoal-700">
+        <p className="rounded-md border border-dashed border-charcoal/20 p-4 text-sm text-charcoal-700">
           No open slots left here in the demo data. Try another venue, another day, or widen the group&apos;s time
           window.
         </p>
@@ -48,7 +48,7 @@ export function SlotPicker({
                   type="button"
                   onClick={() => onSelect(slot.id)}
                   aria-pressed={selected}
-                  className={`flex min-h-[56px] w-full flex-wrap items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+                  className={`flex min-h-[56px] w-full flex-wrap items-center gap-3 rounded-md border p-3 text-left transition-colors ${
                     selected
                       ? 'border-charcoal bg-charcoal text-cream'
                       : blocked
@@ -82,7 +82,7 @@ export function SlotPicker({
             {closedRows.map(({ slot, lifecycle, startMs }) => (
               <li
                 key={slot.id}
-                className="flex items-center gap-2.5 rounded-xl border border-cream-200 bg-cream-200/40 p-2.5 text-xs text-charcoal-500"
+                className="flex items-center gap-2.5 rounded-md border border-cream-200 bg-cream-200/40 p-2.5 text-xs text-charcoal-500"
               >
                 {lifecycle === 'expired' ? (
                   <TimerOff aria-hidden className="h-3.5 w-3.5" />
@@ -90,7 +90,7 @@ export function SlotPicker({
                   <Lock aria-hidden className="h-3.5 w-3.5" />
                 )}
                 <span className="num">{formatSlotRange(startMs, slot.durationMin, ctx.baseDayMs)}</span>
-                <span className="ml-auto uppercase tracking-[0.08em]">
+                <span className="ml-auto">
                   {lifecycle === 'expired' ? 'Already started' : lifecycle === 'held' ? 'On hold by you' : 'Booked'}
                 </span>
               </li>

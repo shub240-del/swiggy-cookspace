@@ -53,7 +53,7 @@ export function Countertop({
   const flame = Math.min(1, Math.max(0.15, heat / 10));
 
   return (
-    <div ref={scope} className="relative overflow-hidden rounded-2xl bg-charcoal p-5">
+    <div ref={scope} className="relative overflow-hidden rounded-md bg-charcoal p-5">
       <svg viewBox="0 0 420 240" className="h-auto w-full" role="img" aria-label={`Countertop illustration — ${stageTitle}`}>
         <defs>
           <radialGradient id="ctGlow" cx="50%" cy="78%" r="55%">

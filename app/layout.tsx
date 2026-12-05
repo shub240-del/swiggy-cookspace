@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/fraunces/full.css';
-import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource/kalam/400.css';
+import '@fontsource/kalam/700.css';
 import './globals.css';
 import { PlanProvider } from '@/lib/planner/store';
 import { MotionProvider } from '@/lib/motion';
 import { SiteHeader } from '@/components/chrome/SiteHeader';
 import { SiteFooter } from '@/components/chrome/SiteFooter';
-import { AmbientBackground } from '@/components/chrome/AmbientBackground';
 import { SITE } from '@/lib/site';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -18,7 +17,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: 'Cookspace — cook together in kitchens that sit idle after service',
+    default: 'Cookspace: book a mess kitchen after it closes',
     template: '%s',
   },
   description: SITE.description,
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Cookspace',
-    title: 'Cookspace — cook together in kitchens that sit idle after service',
+    title: 'Cookspace: book a mess kitchen after it closes',
     description: SITE.description,
     locale: 'en_IN',
   },
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1C1A17',
+  themeColor: '#123A2C',
   width: 'device-width',
   initialScale: 1,
 };
@@ -48,10 +47,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <MotionProvider>
           <PlanProvider>
-            <AmbientBackground />
             <a
               href="#main"
-              className="sr-live focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
+              className="sr-live focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-charcoal focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
             >
               Skip to content
             </a>

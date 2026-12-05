@@ -19,7 +19,7 @@ export function PlanHeader() {
         <img
           src={recipe.heroImage}
           alt={`Illustrated plate representing ${recipe.name}`}
-          className="h-32 w-full rounded-2xl object-cover sm:h-36"
+          className="h-32 w-full rounded-md object-cover sm:h-36"
         />
         <div>
           <div className="flex flex-wrap items-start justify-between gap-3">

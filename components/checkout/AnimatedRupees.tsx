@@ -62,7 +62,7 @@ export function Delta({ paise }: { paise: number }) {
   const up = paise > 0;
   return (
     <span
-      className={`num ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+      className={`num ml-2 rounded px-2 py-0.5 text-[11px] font-semibold ${
         up ? 'bg-chilli-50 text-chilli' : 'bg-basil-50 text-basil'
       }`}
     >

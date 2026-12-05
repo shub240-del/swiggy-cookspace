@@ -3,16 +3,15 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Menu, Pause, Play, Sparkles, X } from 'lucide-react';
+import { Menu, Pause, Sparkles, X } from 'lucide-react';
 import { usePlan } from '@/lib/planner/store';
 import { useMotion } from '@/lib/motion';
 
 const LINKS = [
   { href: '/explore', label: 'Kitchens' },
-  { href: '/cook-lab', label: 'Recipe Lab' },
+  { href: '/cook-lab', label: 'Recipe lab' },
   { href: '/owners', label: 'For kitchen owners' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/evaluator', label: 'Evaluator' },
+  { href: '/evaluator', label: 'For judges' },
 ];
 
 export function SiteHeader() {
@@ -39,16 +38,14 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,border-color] duration-300 ${
-        scrolled ? 'border-cream-200/80 bg-cream/85' : 'border-transparent bg-cream/40'
+      className={`sticky top-0 z-40 border-b bg-wall transition-colors duration-200 ${
+        scrolled ? 'border-wall-line' : 'border-transparent'
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Cookspace home">
           <Mark />
-          <span className="font-display text-[19px] font-semibold tracking-tight">
-            Cook<span className="text-saffron">space</span>
-          </span>
+          <span className="display text-[24px] font-extrabold leading-none">Cookspace</span>
         </Link>
 
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
@@ -58,8 +55,8 @@ export function SiteHeader() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-700 hover:bg-white/70'
+                className={`px-3 py-2 text-[15px] font-medium underline-offset-[6px] transition-colors ${
+                  active ? 'text-ink underline decoration-saffron decoration-2' : 'text-ink-soft hover:text-ink hover:underline'
                 }`}
               >
                 {l.label}
@@ -76,14 +73,12 @@ export function SiteHeader() {
           className="btn-ghost btn-sm ml-auto lg:ml-2"
         >
           {motionOn ? <Pause aria-hidden className="h-3.5 w-3.5" /> : <Sparkles aria-hidden className="h-3.5 w-3.5" />}
-          <span className="hidden sm:inline">Motion {motionOn ? 'on' : 'off'}</span>
-          <span className="sr-live sm:hidden">Motion {motionOn ? 'on' : 'off'}</span>
+          <span className="sr-live">{motionOn ? 'Turn animation off' : 'Turn animation on'}</span>
         </button>
 
         <button type="button" onClick={startDemo} className="btn-primary btn-sm">
-          <Play aria-hidden className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Try the demo</span>
-          <span className="sm:hidden">Demo</span>
+          <span className="hidden sm:inline">Plan a dinner</span>
+          <span className="sm:hidden">Plan</span>
         </button>
 
         <button
@@ -99,11 +94,11 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <nav id="mobile-nav" aria-label="Main" className="border-t border-cream-200 bg-cream px-4 pb-4 pt-2 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="border-t border-wall-line bg-wall px-4 pb-4 pt-2 lg:hidden">
           <ul className="grid gap-1">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="block rounded-xl px-3 py-3 text-sm font-medium hover:bg-white">
+                <Link href={l.href} className="block rounded px-3 py-3 text-[15px] font-medium hover:bg-tile">
                   {l.label}
                 </Link>
               </li>
@@ -118,7 +113,7 @@ export function SiteHeader() {
 /** Original mark: a pan seen from above with a slot notch. */
 function Mark() {
   return (
-    <span className="grid h-9 w-9 place-items-center rounded-xl bg-charcoal text-cream transition-transform group-hover:-rotate-6">
+    <span className="grid h-9 w-9 place-items-center rounded bg-ink text-white">
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
         <circle cx="11" cy="12" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
         <circle cx="11" cy="12" r="2.4" fill="#FC8019" />

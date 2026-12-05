@@ -2,20 +2,18 @@ import Link from 'next/link';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-cream-200 bg-white/70 backdrop-blur-sm">
+    <footer className="border-t border-wall-line bg-wall">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-display text-xl font-semibold">
-            Cook<span className="text-saffron">space</span>
-          </p>
+          <p className="display text-[26px] font-extrabold leading-none">Cookspace</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-charcoal-700">
-            Cook together in kitchens that sit idle after service. A proposed in-app feature that rents mess, canteen
-            and café kitchens to student groups by the slot.
+            Mess, canteen and café kitchens, booked by student groups in the hours they sit empty. A proposed feature for
+            the Swiggy app.
           </p>
-          <p className="pill mt-4 border-charcoal/15 bg-cream-200 text-charcoal-700">Competition prototype</p>
+          <p className="mt-4 text-[13px] text-ink-muted">Competition prototype for Swiggy Food for Thought 2.0</p>
         </div>
         <nav aria-label="Product">
-          <p className="label mb-3">Product</p>
+          <p className="mb-3 text-[15px] font-semibold text-ink">Product</p>
           <ul className="grid gap-2 text-sm text-charcoal-700">
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/explore">Explore kitchens</Link></li>
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/planner">Meal planner</Link></li>
@@ -24,16 +22,16 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label="For evaluators">
-          <p className="label mb-3">For evaluators</p>
+          <p className="mb-3 text-[15px] font-semibold text-ink">For evaluators</p>
           <ul className="grid gap-2 text-sm text-charcoal-700">
-            <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/evaluator">Evaluator View</Link></li>
+            <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/evaluator">Judges’ walkthrough</Link></li>
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/evaluator#scenarios">Guided scenarios</Link></li>
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/evaluator#integrations">Integration status</Link></li>
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/evaluator#walkthrough">Walkthrough script</Link></li>
           </ul>
         </nav>
         <nav aria-label="Legal">
-          <p className="label mb-3">Legal</p>
+          <p className="mb-3 text-[15px] font-semibold text-ink">Legal</p>
           <ul className="grid gap-2 text-sm text-charcoal-700">
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/privacy">Privacy and your data</Link></li>
             <li><Link className="inline-flex min-h-[32px] items-center hover:text-charcoal" href="/terms">Terms of use</Link></li>

@@ -55,7 +55,7 @@ export function ownerEarnings(i: OwnerInputs) {
 
 export const OWNER_CONTROLS = [
   { title: 'Your windows', body: 'Only the hours you list are bookable. Block a day for a function in one tap.' },
-  { title: 'Your menu limits', body: 'Veg-only, no deep frying, no meat in the main pans — the matcher refuses plans that break them.' },
+  { title: 'Your menu limits', body: 'Veg only, no deep frying, no meat in the main pans. The matcher turns away plans that break them.' },
   { title: 'Your group size', body: 'Cap the headcount per slot. A growing group that goes over is blocked before it books.' },
   { title: 'Your cleanup time', body: 'Set the minutes you need. They come out of the slot, not out of your evening.' },
   { title: 'Your deposit', body: 'A refundable deposit is held on every booking and released after the handover photo.' },

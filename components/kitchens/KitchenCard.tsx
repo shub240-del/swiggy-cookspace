@@ -36,14 +36,9 @@ export function KitchenCard({
 
   return (
     <article className="card flex flex-col overflow-hidden">
-      <div className="relative">
-        <img src={kitchen.photo} alt={`Illustration of ${kitchen.name}`} className="h-36 w-full object-cover" />
-        {highlight ? (
-          <span className="absolute left-3 top-3 rounded-full bg-charcoal px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.07em] text-cream">
-            {highlight}
-          </span>
-        ) : null}
-      </div>
+      {highlight ? (
+        <p className="bg-ink px-5 py-2 text-[13px] font-semibold text-white">{highlight}</p>
+      ) : null}
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
@@ -79,8 +74,8 @@ export function KitchenCard({
         </div>
 
         {kitchen.operator ? (
-          <p className="label mt-3 !text-saffron-700">
-            {kitchen.operator.type} · idle {kitchen.operator.idleWindow.toLowerCase()}
+          <p className="mt-3 text-[14px] font-medium text-saffron-700">
+            {kitchen.operator.type}: free {kitchen.operator.idleWindow.replace(/^./, (c) => c.toLowerCase())}
           </p>
         ) : null}
         <p className="mt-2 text-sm leading-relaxed text-charcoal-700">{kitchen.blurb}</p>
@@ -95,13 +90,13 @@ export function KitchenCard({
         )}
 
         {blockers.length > 0 ? (
-          <ul className="mt-3 grid gap-1 rounded-xl bg-chilli-50 p-3 text-xs text-chilli">
+          <ul className="mt-3 grid gap-1 rounded-md bg-chilli-50 p-3 text-xs text-chilli">
             {blockers.slice(0, 2).map((r, i) => (
               <li key={i}>· {r.message}</li>
             ))}
           </ul>
         ) : changes.length > 0 ? (
-          <ul className="mt-3 grid gap-1 rounded-xl bg-saffron-50 p-3 text-xs text-saffron-700">
+          <ul className="mt-3 grid gap-1 rounded-md bg-saffron-50 p-3 text-xs text-saffron-700">
             {changes.slice(0, 2).map((r, i) => (
               <li key={i}>· {r.message}</li>
             ))}

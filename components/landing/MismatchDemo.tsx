@@ -96,7 +96,6 @@ export function MismatchDemo() {
     <section ref={scope} className="bg-charcoal py-20 text-cream">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="label mb-2 text-saffron">See a mismatch get fixed</p>
           <h2 className="text-3xl font-semibold leading-[1.1] sm:text-4xl">
             The nearest kitchen cannot cook your dinner. Now what?
           </h2>
@@ -107,7 +106,7 @@ export function MismatchDemo() {
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-cream/15 bg-cream/5 p-5 sm:p-6">
+          <div className="rounded-md border border-cream/15 bg-cream/5 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-display text-xl font-semibold">{model.kitchen.name}</p>
@@ -125,7 +124,7 @@ export function MismatchDemo() {
 
             <ul className="mt-5 grid gap-2.5">
               {blockers.map((r, i) => (
-                <li key={i} className="flex gap-2.5 rounded-xl bg-cream/5 p-3 text-sm text-cream/85">
+                <li key={i} className="flex gap-2.5 rounded-md bg-cream/5 p-3 text-sm text-cream/85">
                   {r.kind === 'burners' ? (
                     <Flame aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-saffron" />
                   ) : (
@@ -155,7 +154,7 @@ export function MismatchDemo() {
           </div>
 
           <div>
-            <p className="label mb-3 text-cream/55">Two ways out — pick one</p>
+            <p className="label mb-3 text-cream/55">Two ways to fix it</p>
             <div className="grid gap-3">
               <OptionButton
                 active={route === 'keep-dish'}
@@ -182,7 +181,7 @@ export function MismatchDemo() {
             </div>
 
             {resolved ? (
-              <div className="fix-panel mt-4 rounded-2xl border border-saffron/35 bg-saffron/10 p-5">
+              <div className="fix-panel mt-4 rounded-md border border-saffron/35 bg-saffron/10 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="font-display text-lg font-semibold">{resolved.title}</p>
                   <StateBadge state={resolved.state} />
@@ -216,21 +215,17 @@ export function MismatchDemo() {
                 </button>
               </div>
             ) : (
-              <div className="mt-4 rounded-2xl border border-dashed border-cream/20 p-5 text-sm text-cream/60">
-                Pick one and the consequence appears here — cost, timing, equipment and what changes about the food.
+              <div className="mt-4 rounded-md border border-dashed border-cream/20 p-5 text-sm text-cream/60">
+                Pick one to see what changes: cost, timing, equipment and the food itself.
               </div>
             )}
           </div>
         </div>
 
-        <div className="mt-6 max-w-3xl">
-          <Notice tone="info">
-            <span className="text-charcoal-700">
-              Both routes are computed by the same matcher the explorer uses. An adaptation that changes the dish says so
-              — swapping a chicken curry for poha is a different meal, not the same one made faster.
-            </span>
-          </Notice>
-        </div>
+        <p className="mt-6 max-w-3xl text-[14px] leading-relaxed text-white/60">
+          Both fixes come from the same matcher the explorer uses. When a fix changes the dish, it says so: poha instead
+          of chicken curry is a different meal, not the same one made faster.
+        </p>
       </div>
     </section>
   );
@@ -255,7 +250,7 @@ function OptionButton({
       onClick={onClick}
       disabled={disabled}
       aria-pressed={active}
-      className={`min-h-[44px] rounded-2xl border p-4 text-left transition-colors disabled:opacity-45 ${
+      className={`min-h-[44px] rounded-md border p-4 text-left transition-colors disabled:opacity-45 ${
         active ? 'border-saffron bg-saffron/15' : 'border-cream/15 bg-cream/5 hover:border-cream/35'
       }`}
     >

@@ -62,7 +62,7 @@ export function TimelinePanel() {
           return (
             <li
               key={stage.id}
-              className={`flex flex-wrap items-center gap-3 rounded-xl border p-3 ${
+              className={`flex flex-wrap items-center gap-3 rounded-md border p-3 ${
                 overlapped ? 'border-dashed border-basil/40 bg-basil-50/40' : 'border-cream-200 bg-white'
               }`}
             >
@@ -91,7 +91,7 @@ export function TimelinePanel() {
       </p>
 
       {plan.labDelta && plan.labDelta.extraMinutes !== 0 ? (
-        <p className="num mt-3 rounded-xl bg-saffron-50 p-3 text-sm text-saffron-700">
+        <p className="num mt-3 rounded-md bg-saffron-50 p-3 text-sm text-saffron-700">
           Cook Lab changes add {plan.labDelta.extraMinutes > 0 ? '+' : ''}
           {plan.labDelta.extraMinutes} min to the estimate.
         </p>

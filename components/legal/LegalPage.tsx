@@ -14,7 +14,7 @@ export function LegalPage({
       <p className="label">{kicker}</p>
       <h1 className="mt-2 text-4xl font-semibold leading-tight">{title}</h1>
       <p className="mt-2 text-sm text-charcoal-500">Last updated {updated}</p>
-      <div className="mt-4 rounded-2xl border border-saffron/30 bg-saffron-50 p-4 text-sm leading-relaxed text-charcoal-700">
+      <div className="mt-4 rounded-md border border-saffron/30 bg-saffron-50 p-4 text-sm leading-relaxed text-charcoal-700">
         Cookspace is a competition prototype, not a live service. This page describes what the prototype actually does
         today and is written so it can grow into a real policy. It is not legal advice and has not been reviewed by a
         lawyer.

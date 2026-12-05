@@ -3,9 +3,8 @@
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, CalendarClock, Check, ClipboardCopy, Flame, IndianRupee, ShieldCheck } from 'lucide-react';
+import { CalendarClock, Check, ClipboardCopy, Flame, IndianRupee, ShieldCheck } from 'lucide-react';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { SITE } from '@/lib/site';
 import { KITCHENS } from '@/data/kitchens';
@@ -21,7 +20,7 @@ import {
   type OwnerInputs,
 } from '@/data/owners';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
@@ -32,44 +31,32 @@ export function OwnersScreen() {
   useGSAP(
     () => {
       if (reduced) {
-        gsap.set('.ow-in, .ow-reveal', { opacity: 1, y: 0 });
+        gsap.set('.ow-in', { opacity: 1, y: 0 });
         return;
       }
       gsap.fromTo('.ow-in', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' });
-      gsap.utils.toArray<HTMLElement>('.ow-reveal').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 26 },
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } },
-        );
-      });
     },
     { scope, dependencies: [reduced] },
   );
 
   return (
     <div ref={scope}>
-      <section className="grain relative overflow-hidden bg-charcoal text-cream">
-        <div aria-hidden className="absolute -right-32 -top-20 h-[460px] w-[460px] rounded-full bg-saffron/25 blur-[120px]" />
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 lg:pt-24">
-          <p className="ow-in inline-flex items-center gap-2 rounded-full border border-cream/15 bg-cream/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-cream/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-saffron" /> For mess, canteen and café owners · Design preview
-          </p>
-          <h1 className="ow-in mt-6 max-w-3xl text-[2.6rem] font-semibold leading-[1] sm:text-6xl">
-            Your kitchen is idle after service. Let it <span className="accent text-saffron">pay for its own gas</span>.
-          </h1>
-          <p className="ow-in mt-6 max-w-xl text-[17px] leading-relaxed text-cream/75">
-            List the hours your kitchen sits empty. Student groups book them prepaid, cook within your rules, and hand
-            the counter back clean — with cleanup time built into every slot.
-          </p>
-          <div className="ow-in mt-8 flex flex-wrap gap-3">
-            <a href="#calculator" className="btn-primary">
-              Work out your earnings <ArrowRight aria-hidden className="h-4 w-4" />
-            </a>
-            <a href="#interest" className="btn border border-cream/20 bg-cream/5 text-cream hover:bg-cream/10">
-              Register interest
-            </a>
-          </div>
+      <section className="mx-auto max-w-6xl px-4 pb-6 pt-10 sm:px-6 sm:pt-14">
+        <p className="ow-in text-[15px] font-medium text-ink-muted">For mess, canteen and café owners</p>
+        <h1 className="ow-in mt-3 max-w-4xl text-[3.2rem] leading-[0.9] sm:text-[5rem] lg:text-[5.8rem]">
+          Your kitchen is empty between meals. Rent those hours out.
+        </h1>
+        <p className="ow-in mt-6 max-w-xl text-[17px] leading-relaxed text-ink-soft">
+          List the hours your kitchen isn&apos;t used. Student groups book and pay in advance, cook within your rules, and
+          clean up inside the slot they booked.
+        </p>
+        <div className="ow-in mt-8 flex flex-wrap gap-3">
+          <a href="#calculator" className="btn-primary">
+            Work out your earnings
+          </a>
+          <a href="#interest" className="btn-ghost">
+            Register interest
+          </a>
         </div>
       </section>
 
@@ -77,30 +64,25 @@ export function OwnersScreen() {
       <DashboardPreview />
 
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <p className="label">You stay in charge</p>
-        <h2 className="mt-2 max-w-2xl text-3xl font-semibold leading-[1.1] sm:text-4xl">
-          Six things only the <span className="accent text-saffron">owner</span> decides
-        </h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {OWNER_CONTROLS.map((c, i) => (
-            <article key={c.title} className="ow-reveal card p-5">
-              <p className="num font-display text-3xl text-saffron">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-2 text-lg font-semibold">{c.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-charcoal-700">{c.body}</p>
-            </article>
+        <h2 className="max-w-2xl text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">What you decide</h2>
+        <dl className="mt-10 grid gap-x-12 border-t border-wall-line sm:grid-cols-2">
+          {OWNER_CONTROLS.map((c) => (
+            <div key={c.title} className="grid gap-1 border-b border-wall-line py-5 sm:grid-cols-[150px_1fr] sm:gap-6">
+              <dt className="text-[17px] font-semibold">{c.title}</dt>
+              <dd className="text-[15px] leading-relaxed text-ink-soft">{c.body}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       <section className="border-y border-cream-200 bg-white/60 py-20 backdrop-blur-sm">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <div>
-            <p className="label">Getting listed</p>
-            <h2 className="mt-2 text-3xl font-semibold leading-[1.1] sm:text-4xl">Four steps, one visit</h2>
+            <h2 className="text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">Getting listed takes one visit</h2>
             <ol className="mt-8 grid gap-5">
               {ONBOARDING.map((s, i) => (
-                <li key={s.title} className="ow-reveal flex gap-4">
-                  <span className="num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-charcoal text-sm font-semibold text-cream">
+                <li key={s.title} className="flex gap-4">
+                  <span className="num grid h-10 w-10 shrink-0 place-items-center rounded-full bg-charcoal text-sm font-semibold text-white">
                     {i + 1}
                   </span>
                   <div>
@@ -111,17 +93,17 @@ export function OwnersScreen() {
               ))}
             </ol>
           </div>
-          <div className="ow-reveal card self-start p-6">
+          <div className="card self-start p-6">
             <p className="flex items-center gap-2 font-semibold">
               <ShieldCheck aria-hidden className="h-5 w-5 text-basil" /> What a pilot still has to prove
             </p>
             <ul className="mt-4 grid gap-3 text-sm leading-relaxed text-charcoal-700">
               <li>Whether owners will actually open their kitchens to outside groups at these rates.</li>
-              <li>How damage and hygiene disputes are settled — the deposit and handover photo are a proposal.</li>
+              <li>How damage and hygiene disputes get settled. The deposit and handover photo are only a proposal so far.</li>
               <li>Whether venue insurance covers student groups, or a separate cover is needed.</li>
               <li>How often students book once the novelty wears off.</li>
             </ul>
-            <p className="mt-4 rounded-xl bg-saffron-50 p-3 text-xs text-charcoal-700">
+            <p className="mt-4 rounded-md bg-saffron-50 p-3 text-xs text-charcoal-700">
               Validation pending. No venue has signed up, and no figure on this page is a result.
             </p>
           </div>
@@ -144,10 +126,7 @@ function Calculator() {
 
   return (
     <section id="calculator" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
-      <p className="label">Earnings calculator</p>
-      <h2 className="mt-2 max-w-3xl text-3xl font-semibold leading-[1.1] sm:text-4xl">
-        What a few <span className="accent text-saffron">idle hours</span> a week could bring in
-      </h2>
+      <h2 className="max-w-3xl text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">What could your kitchen earn?</h2>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1fr]">
         <div className="card p-6">
@@ -162,8 +141,8 @@ function Calculator() {
                   setPreset(p.id);
                   setInputs({ ...p });
                 }}
-                className={`rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
-                  preset === p.id ? 'border-charcoal bg-charcoal text-cream' : 'border-charcoal/15 bg-white hover:border-charcoal/40'
+                className={`rounded border px-3.5 py-2 text-sm font-medium transition-colors ${
+                  preset === p.id ? 'border-charcoal bg-charcoal text-white' : 'border-charcoal/15 bg-white hover:border-charcoal/40'
                 }`}
               >
                 {p.label}
@@ -179,13 +158,13 @@ function Calculator() {
           </div>
         </div>
 
-        <div className="grain relative overflow-hidden rounded-3xl bg-charcoal p-6 text-cream sm:p-8">
-          <div className="relative z-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/60">Estimated to you, per month</p>
-            <p className="num mt-2 font-display text-6xl text-saffron" aria-live="polite">
+        <div className="rounded-md bg-ink p-6 text-white sm:p-8">
+          <div>
+            <p className="text-[15px] text-white/70">You&apos;d keep about this much a month</p>
+            <p className="num display mt-2 text-[4.5rem] leading-none text-white" aria-live="polite">
               {inr(e.netPerMonth)}
             </p>
-            <p className="mt-1 text-sm text-cream/60">after gas, from about {e.bookingsPerMonth.toFixed(1)} bookings</p>
+            <p className="mt-1 text-sm text-white/65">after gas, from about {e.bookingsPerMonth.toFixed(1)} bookings</p>
 
             <dl className="num mt-8 grid gap-2 text-sm">
               <Line k={`Your share of each slot (${Math.round(OWNER_SHARE * 100)}%)`} v={inr(e.payoutPerSlot)} />
@@ -195,9 +174,9 @@ function Calculator() {
               <Line k="Gas this month" v={`− ${inr(e.gasPerMonth)}`} />
             </dl>
 
-            <div className="mt-6 grid gap-2 text-[11px] leading-relaxed text-cream/45">
+            <div className="mt-6 grid gap-2 text-[11px] leading-relaxed text-white/55">
               <p className="flex gap-1.5">
-                <Flame aria-hidden className="h-3.5 w-3.5 shrink-0" /> Gas: {LPG.source} — ₹{LPG.cylinderRupees.toLocaleString('en-IN')} for {LPG.cylinderKg} kg in {LPG.city}. Prices differ by city.
+                <Flame aria-hidden className="h-3.5 w-3.5 shrink-0" /> Gas: {LPG.source}, ₹{LPG.cylinderRupees.toLocaleString('en-IN')} for {LPG.cylinderKg} kg in {LPG.city}. Prices differ by city.
               </p>
               <p className="flex gap-1.5">
                 <IndianRupee aria-hidden className="h-3.5 w-3.5 shrink-0" /> The {Math.round(OWNER_SHARE * 100)}% owner share matches the pilot model in the Evaluator View. It is an assumption, not an offer.
@@ -226,7 +205,7 @@ function Slider(props: {
         <label htmlFor={props.id} className="text-sm font-medium">
           {props.label}
         </label>
-        <span className="num font-display text-xl">{props.display}</span>
+        <span className="num text-xl font-bold">{props.display}</span>
       </div>
       <input
         id={props.id}
@@ -244,7 +223,7 @@ function Slider(props: {
 
 function Line({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
   return (
-    <div className={`flex justify-between gap-4 ${strong ? 'border-y border-cream/15 py-2 font-semibold text-cream' : 'text-cream/75'}`}>
+    <div className={`flex justify-between gap-4 ${strong ? 'border-y border-white/15 py-2 font-semibold text-white' : 'text-white/75'}`}>
       <dt>{k}</dt>
       <dd>{v}</dd>
     </div>
@@ -258,23 +237,22 @@ function DashboardPreview() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="label">The owner&apos;s view</p>
-            <h2 className="mt-2 text-3xl font-semibold leading-[1.1] sm:text-4xl">Every booking, before it happens</h2>
+            <h2 className="text-[2.4rem] leading-[0.98] sm:text-[3.2rem]">What you&apos;d see each week</h2>
           </div>
-          <span className="rounded-full bg-saffron-50 px-3 py-1 text-xs font-semibold text-saffron-700">Preview · sample data</span>
+          <span className="rounded bg-saffron-50 px-3 py-1 text-xs font-semibold text-saffron-700">Sample data</span>
         </div>
 
-        <div className="ow-reveal mt-8 overflow-hidden rounded-3xl border border-cream-200 bg-cream shadow-plate">
+        <div className="mt-8 overflow-hidden rounded-md border border-cream-200 bg-cream shadow-plate">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-cream-200 bg-white px-5 py-4">
             <div>
               <p className="font-semibold">{kitchen.name}</p>
               <p className="text-xs text-charcoal-500">
-                {kitchen.operator?.type} · idle window: {kitchen.operator?.idleWindow.toLowerCase()}
+                {kitchen.operator?.type}, free {kitchen.operator?.idleWindow.toLowerCase()}
               </p>
             </div>
             <div className="flex gap-2 text-xs">
-              <span className="rounded-full bg-basil-50 px-2.5 py-1 font-semibold text-basil">Listing live</span>
-              <span className="rounded-full bg-cream-200 px-2.5 py-1 font-semibold">{kitchen.burners} burners · up to {kitchen.capacity}</span>
+              <span className="rounded bg-basil-50 px-2.5 py-1 font-semibold text-basil">Listing live</span>
+              <span className="rounded bg-cream-200 px-2.5 py-1 font-semibold">{kitchen.burners} burners, up to {kitchen.capacity} people</span>
             </div>
           </div>
 
@@ -285,7 +263,7 @@ function DashboardPreview() {
               </p>
               <ul className="grid gap-2">
                 {SAMPLE_WEEK.map((b) => (
-                  <li key={b.day + b.time} className="flex flex-wrap items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm">
+                  <li key={b.day + b.time} className="flex flex-wrap items-center gap-3 rounded-md bg-white px-4 py-3 text-sm">
                     <span className="num w-10 font-semibold">{b.day}</span>
                     <span className="num w-32 text-charcoal-700">{b.time}</span>
                     <span className="flex-1">
@@ -293,7 +271,7 @@ function DashboardPreview() {
                       <span className="block text-xs text-charcoal-500">{b.dish}</span>
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`rounded px-2.5 py-1 text-[11px] font-semibold ${
                         b.status === 'Paid' ? 'bg-basil-50 text-basil' : b.status === 'Held' ? 'bg-saffron-50 text-saffron-700' : 'bg-cream-200 text-charcoal-700'
                       }`}
                     >
@@ -315,7 +293,7 @@ function DashboardPreview() {
               <p className="label mb-2 mt-6">Why this owner rents</p>
               <p className="text-sm italic leading-relaxed text-charcoal-700">{kitchen.operator?.why}</p>
               <Link href={`/kitchen/${kitchen.id}`} className="btn-ghost btn-sm mt-5">
-                See what students see <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+                See what students see
               </Link>
             </div>
           </div>
@@ -366,10 +344,9 @@ function InterestForm() {
   return (
     <section id="interest" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-20 sm:px-6">
       <div className="card p-6 sm:p-8">
-        <p className="label">Register interest</p>
-        <h2 className="mt-2 text-3xl font-semibold leading-[1.1]">Run a kitchen near a campus?</h2>
+        <h2 className="text-[2.2rem] leading-[0.98]">Run a kitchen near a campus?</h2>
         <p className="mt-2 text-sm leading-relaxed text-charcoal-700">
-          Tell us when it sits idle. Nothing is stored on a server — {SITE.contactEmail ? 'this opens an email to the team.' : 'this prototype copies your details so you can send them on.'}
+          Tell us when it sits empty. Nothing is stored on a server: {SITE.contactEmail ? 'this opens an email to the team.' : 'your details are copied so you can send them on.'}
         </p>
         <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
           {field('name', 'Your name', 'e.g. Ramesh K.')}

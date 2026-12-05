@@ -98,7 +98,7 @@ export function MatchPanel() {
       </div>
 
       {result ? (
-        <dl className="num mt-4 grid grid-cols-3 gap-3 rounded-xl bg-cream-200/50 p-3 text-sm">
+        <dl className="num mt-4 grid grid-cols-3 gap-3 rounded-md bg-cream-200/50 p-3 text-sm">
           <div>
             <dt className="label">Cooking needs</dt>
             <dd className="mt-0.5 font-semibold">{formatDuration(result.requiredMinutes)}</dd>
@@ -117,7 +117,7 @@ export function MatchPanel() {
       {blockers.length > 0 ? (
         <ul className="mt-4 grid gap-2">
           {blockers.map((r, i) => (
-            <li key={i} className="match-row rounded-xl bg-chilli-50 p-3 text-sm text-chilli">
+            <li key={i} className="match-row rounded-md bg-chilli-50 p-3 text-sm text-chilli">
               <p>{r.message}</p>
               {r.fix ? (
                 <button
@@ -137,7 +137,7 @@ export function MatchPanel() {
       {changes.length > 0 ? (
         <ul className="mt-3 grid gap-2">
           {changes.map((r, i) => (
-            <li key={i} className="match-row rounded-xl bg-saffron-50 p-3 text-sm text-saffron-700">
+            <li key={i} className="match-row rounded-md bg-saffron-50 p-3 text-sm text-saffron-700">
               {r.message}
             </li>
           ))}
@@ -200,7 +200,7 @@ export function MatchPanel() {
           </p>
           <ul className="grid gap-2">
             {fixes.map((f, i) => (
-              <li key={i} className="match-row flex flex-wrap items-center gap-3 rounded-xl border border-cream-200 bg-white p-3">
+              <li key={i} className="match-row flex flex-wrap items-center gap-3 rounded-md border border-cream-200 bg-white p-3">
                 <div className="w-full sm:min-w-0 sm:flex-1">
                   <p className="text-sm font-semibold">{f.label}</p>
                   <p className="text-xs text-charcoal-500">{f.detail}</p>
@@ -278,7 +278,7 @@ function FixCard({
   onApply: () => void;
 }) {
   return (
-    <div className="match-row rounded-2xl border border-saffron/35 bg-saffron-50 p-4">
+    <div className="match-row rounded-md border border-saffron/35 bg-saffron-50 p-4">
       <p className="font-semibold text-saffron-700">{title}</p>
       <ul className="mt-2 grid gap-1 text-xs text-charcoal-700">
         {lines.map((l, i) => (
@@ -305,7 +305,7 @@ function AltRow({
   onApply: () => void;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-cream-200 bg-white p-3">
+    <div className="flex items-center gap-3 rounded-md border border-cream-200 bg-white p-3">
       <div className="min-w-0 flex-1">
         <p className="label">{label}</p>
         <p className="truncate text-sm font-semibold">{name}</p>
